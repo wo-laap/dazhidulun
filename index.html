@@ -442,6 +442,16 @@ run();new MutationObserver(run).observe(document.body,{childList:true,subtree:tr
 (()=>{const M={'善':'三性','繫':'不繫','漏':'有漏、無漏','心':'心數法','共心生':'隨心行','業':'身業','作':'律儀、無表','先世業報':'異熟','非先世業報':'異熟','有報':'異熟','無報':'異熟','應修':'行修、得修','證':'身證','慧證':'身證','不斷':'見所斷','有果':'六因、四緣','非相應因':'六因、四緣'};
 const run=()=>{for(const b of document.querySelectorAll('#mn .defs b')){if(b.querySelector('.term'))continue;const n=b.textContent.replace(/（.*?）/g,''),k=GL.findIndex(x=>M[n]&&(x.n===M[n]||x.n.startsWith(M[n])||(x.a||[]).includes(M[n])));if(k<0)continue;const t=document.createElement('button');t.className='term';t.dataset.g=k;t.textContent=b.textContent;b.textContent='';b.append(t)}};
 run();setTimeout(run,800)})();
+
+/* 頁首引言的術語也可點開 */
+(()=>{const p=document.querySelector('header p');if(!p)return;
+const add=(n,d)=>GL.push({n,a:[],d,r:[]})-1;
+const wrap=(before,word,i)=>{const w=document.createTreeWalker(p,4);let n;while(n=w.nextNode()){if(n.parentElement.closest('.term'))continue;const at=n.data.indexOf(before+word);if(at<0)continue;const m=n.splitText(at+before.length);m.splitText(word.length);const b=document.createElement('span');b.setAttribute('role','button');b.tabIndex=0;b.className='term';b.dataset.g=i;m.replaceWith(b);b.append(m);return}};
+const of=t=>GL.findIndex(x=>x.n.startsWith(t));
+wrap('','法',add('法','凡有自身特有的性相、能引發一定認識的，就叫「法」（保持自性、使人生解兩層意思）。色、心、戒、禪定、智慧，各是一個「法」。依據：「能持自相故名為法。」《俱舍論》卷1（大正29，1b）'));
+wrap('是','善',of('三性'));
+wrap('','界',of('三界'));
+wrap('','有部',add('說一切有部','部派之一，重視阿毘達磨，主張三世諸法實有。依據：「諸是有者皆二所攝：一名、二色。過去、未來體亦實有。」《異部宗輪論》卷1（大正49，16a）'))})();
 }
 </script><style>
 #pn{position:fixed;right:16px;bottom:16px;z-index:18;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
