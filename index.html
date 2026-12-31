@@ -127,21 +127,18 @@ html{font-size:calc(16px*var(--fs));scroll-padding-top:calc(72px*var(--fs))}
 body{line-height:1.85;letter-spacing:.02em}
 main p,main li{line-height:1.9}
 main p{margin-block:1.1em}
-main p,main ol,main ul,main blockquote,main .note,main .defs>div>small{max-width:42em}
-main .note p,main blockquote p,main td p{max-width:none}
 main h2{margin-top:2em;letter-spacing:.06em}main h3{margin-top:2.2em;margin-bottom:1em;letter-spacing:.04em}main h4{margin-top:1.8em;letter-spacing:.04em}
 main blockquote{margin:1.6em 0;padding:1.1em 1.4em;line-height:1.95}
 main th,main td{line-height:1.7;padding:.55em .7em}
 .card p,.cards .card{line-height:1.85}
 #hs button,main select{font:inherit;min-height:44px;padding:4px 18px}
-.fine,.fine p{max-width:none}main .note.fine{max-width:52em}
 #gp{width:min(560px,calc(100vw - 32px))}
 #pn,#pn button,#pn a.fbx{font-size:15px}
 /* 術語索引：一行一詞，詞名與解說分欄，名義收合 */
-#gx{display:block;max-width:52em}
+#gx{display:block}
 #gx .gi{display:grid;grid-template-columns:12em minmax(0,1fr);gap:0 2.5em;border-top:1px solid var(--line);padding:2em 0}
 #gx .gi>.term{justify-self:start;align-self:start;font-weight:700;font-size:1.1em}
-#gx .gi p{margin:0;max-width:36em}
+#gx .gi p{margin:0}
 #gx .gi details{border:0;padding:0;margin-top:.9em}
 #gx .gi summary{font-size:.8em;font-weight:400;min-height:36px;color:var(--soft)}
 #gx .gi details p{margin:.6em 0 0;padding-left:1em;border-left:2px solid var(--line)}
@@ -430,6 +427,8 @@ const BM={};for(const [n,a,d,c] of BK){const i=GL.push({n,a:[],d,c,r:[]})-1;a.fo
 const heads=()=>{const f=D.fas.find(f=>location.hash==='#fa-'+f.id);if(!f)return;for(const h of document.querySelectorAll('#s-fa h4[id^=men-]')){if(h.dataset.hd)continue;h.dataset.hd=1;const r=f.rows[+h.id.slice(4)];const name=h.textContent.replace(/[「」『』]/g,''),base=name.replace(/門$/,'');
 const def=(D.mh||{})[name]||'',note=r&&r.mn?r.mn.replace(/[「」]/g,m=>m):'';const d=note&&def&&note.startsWith(def.slice(0,12))?note:[def,note&&'【本頁】'+note].filter(Boolean).join('');if(!d)continue;
 const i=GL.push({n:base,a:[],d,r:[]})-1;const b=document.createElement('span');b.setAttribute('role','button');b.tabIndex=0;b.className='term';b.dataset.g=i;b.textContent=base;h.replaceChildren(b,name.slice(base.length))}};
+/* 詞名是標題，不加引號 */
+for(const x of GL)x.n=x.n.replace(/[「」]/g,'');
 const gloss=()=>{const q=document.getElementById('gq').value.trim();
 const hit=order.filter(i=>!q||[GL[i].n,...GL[i].a,GL[i].d].some(v=>v.includes(q)));
 document.getElementById('gn').textContent=hit.length?`共 ${hit.length} 條`:'沒有找到。請換一個字詞。';
