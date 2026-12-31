@@ -124,8 +124,14 @@ h4[id^=men-]{scroll-margin-top:110px}
 
 a.tz{color:inherit;text-decoration:underline dotted;text-underline-offset:.2em}a.tz::after{content:"↗";font-size:.75em;margin-inline-start:.1em;opacity:.7}
 
-header{position:relative}#th{position:absolute;top:6px;right:max(4vw,16px);min-height:28px;padding:2px 12px;border:1px solid #ffffff99;border-radius:99px;background:transparent;color:var(--on);font:inherit;font-size:calc(14px*var(--fs));line-height:1.4;cursor:pointer}
-</style><style>@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#26131c;--soft:#6a4f5b;--robe:#64123a;--line:#dcc9d1;--pale:#f8eff3;--diff:#ffd966;--dink:#3b2a00;--link:#8a1850}:root{--h2:#7a1547;--h3:#0b646c;--term:#0b57a8;--qb:#b97c0c;--qbg:#fff7e4;--key:#5d2f93;--cite:#76590a;--th:#f3dbe6;--thi:#4f0c2e}td.y{color:#137a38}td.x{color:#b0342a}.mx.xiu{background:#e3f5ea}.bian td.j{background:#e6f1fb}.bian td.s{background:#e3f5ea}.fig mark{background:#fbe7a6}.sg .t,p.bh{color:#6b5200}.sg .t::before,p.bh::before{color:#b0245c}#pn button,#gb{background:#0f6b73!important;color:#fff!important;border:2px solid #fff!important}#px{border:2px solid #0f6b73}}</style><style>
+header{position:relative}
+#th{position:absolute;top:4px;right:max(4vw,16px);display:flex;align-items:center;gap:7px;padding:3px 10px;border:0;border-radius:99px;background:light-dark(#eff0f2,#3b4052);color:light-dark(#8b8f9c,#aeb3c4);cursor:pointer}
+#th svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#th .tr{position:relative;width:46px;height:24px;border-radius:99px;background:light-dark(#d8dae1,#2b2e3c);box-shadow:inset 1px 2px 4px #0005}
+#th .kn{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:light-dark(#f4f4f6,#787d90);box-shadow:1px 2px 4px #0006;transition:transform .2s}
+#th[aria-checked=true] .kn{transform:translateX(22px)}
+@media(prefers-reduced-motion:reduce){#th .kn{transition:none}}
+</style><style>@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#26131c;--soft:#6a4f5b;--robe:#64123a;--line:#dcc9d1;--pale:#f8eff3;--diff:#ffd966;--dink:#3b2a00;--link:#8a1850}:root{--h2:#7a1547;--h3:#0b646c;--term:#0b57a8;--qb:#b97c0c;--qbg:#fff7e4;--key:#5d2f93;--cite:#76590a;--th:#f3dbe6;--thi:#4f0c2e}td.y{color:#137a38}td.x{color:#b0342a}.mx.xiu{background:#e3f5ea}.bian td.j{background:#e6f1fb}.bian td.s{background:#e3f5ea}.fig mark{background:#fbe7a6}.sg .t,p.bh{color:#6b5200}.sg .t::before,p.bh::before{color:#b0245c}#th{background:#eff0f2;color:#8b8f9c}#th .tr{background:#d8dae1}#th .kn{background:#f4f4f6}#pn button,#gb{background:#0f6b73!important;color:#fff!important;border:2px solid #fff!important}#px{border:2px solid #0f6b73}}</style><style>
 :root{--fs:1.3}@media(max-width:700px){:root{--fs:1.125}}
 html{font-size:calc(16px*var(--fs));scroll-padding-top:calc(72px*var(--fs))}
 body{line-height:1.85;letter-spacing:.02em}
@@ -503,9 +509,9 @@ run();go();setTimeout(run,900)})();
 
 (()=>{const R=document.documentElement,h=document.querySelector('header');if(!h)return;
 const get=()=>{try{return localStorage.getItem('dzdl-theme')}catch(e){return null}};
-const b=document.createElement('button');b.type='button';b.id='th';
+const b=document.createElement('button');b.type='button';b.id='th';b.setAttribute('role','switch');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg><span class="tr"><span class="kn"></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5A8.8 8.8 0 1 0 20.5 15 7.2 7.2 0 0 1 10 3.5z"/><path d="M17 3.5v5M14.5 6h5"/></svg>';
 const dark=()=>R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-const label=()=>{const t=dark()?'☀ 淺色':'☾ 深色';if(b.textContent!==t){b.textContent=t;b.setAttribute('aria-label','切換為'+t.slice(2)+'模式')}};
+const label=()=>{const d=String(dark());if(b.getAttribute('aria-checked')!==d)b.setAttribute('aria-checked',d);b.setAttribute('aria-label','深色模式');b.title=dark()?'切換為淺色模式':'切換為深色模式'};
 const s=get();if(s==='light'||s==='dark')R.dataset.theme=s;
 b.onclick=()=>{const t=dark()?'light':'dark';R.dataset.theme=t;try{localStorage.setItem('dzdl-theme',t)}catch(e){}label()};
 h.append(b);label();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',label);
