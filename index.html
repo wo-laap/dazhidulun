@@ -314,7 +314,7 @@ $('#dl').innerHTML=`<ul class="dir">${a.map(r=>`<li><b>${E(r[2].replace(/[「」
 $('#aq').oninput=AJ.onchange=allList;
 $('#hs').onsubmit=e=>{e.preventDefault();$('#aq').value=$('#hsq').value;AJ.value=0;location.hash='#dir';$('[data-v=all]').click()};
 const dir=v=>{$('#af').hidden=v!=='all';if(v==='all'){allList();return}const k=d=>v==='cat'?d.cat:'卷'+d.j,l=[...D.dir];if(v==='j')l.sort((a,b)=>a.j-b.j||a.p.localeCompare(b.p));const m=new Map();for(const d of l)(m.get(k(d))||m.set(k(d),[]).get(k(d))).push(d);
-$('#dl').innerHTML=[...m].map(([h,a])=>`<h3>${E(h)}</h3><ul class="dir">${a.map(d=>`<li>${d.st?`<a href="#${d.st}"><b>${E(d.n)}</b></a> <span class="tag fu">已整理</span>`:`<b>${E(d.n)}</b> <span class="tag">待整理</span>`}<br>出處：卷${d.j}<br>所涉：${E(d.g)}<br><q>${E(d.t)}</q></li>`).join('')}</ul>`).join('')};
+$('#dl').innerHTML=[...m].map(([h,a])=>`<h3>${E(h)}</h3><ul class="dir">${a.map(d=>`<li>${d.st?`<a href="#${d.st}"><b>${E(d.n)}</b></a> <span class="tag fu">已整理</span>`:`<b>${E(d.n)}</b> <span class="tag">待整理</span>`}<br>出處：卷${d.j}<br>所涉：${E(d.g)}</li>`).join('')}</ul>`).join('')};
 dir('cat');$('[data-v]').parentNode.onclick=e=>{const v=e.target.dataset.v;if(!v)return;dir(v);for(const b of e.currentTarget.children)b.setAttribute('aria-pressed',b.dataset.v===v)};
 const cmp=g=>{const k=N.filter(n=>g.e[n[0]]).sort((a,b)=>(a[0]==='po')-(b[0]==='po')),s=k.filter(n=>sel.includes(n[0]));
 $('#ch').innerHTML=k.map(n=>`<button data-k="${n[0]}" aria-pressed="${sel.includes(n[0])}">${E(n[1])}</button>`).join('');
