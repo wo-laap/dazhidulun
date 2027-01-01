@@ -739,14 +739,16 @@ const bare=s=>String(s||'').replace(/[「」]/g,'');
 const feed=(hash,id,val)=>()=>{location.hash=hash;setTimeout(()=>{const i=document.querySelector(id);if(i){i.value=val;i.dispatchEvent(new Event('input',{bubbles:true}));i.scrollIntoView({block:'start'});scrollBy(0,-90)}},80)};
 let IX=null;
 const build=()=>{IX=[];const add=(k,t,x,go)=>IX.push({k,t,x:x.replace(/\s+/g,' '),go});
-(D.all||[]).forEach((r,i)=>{if(!D.brief[i])return;add('諸門清單',bare(r[2])+'（卷'+r[0]+'）',txt([r[2],r[3],D.brief[i]]),()=>{location.hash='e-'+i})});
+(D.all||[]).forEach((r,i)=>{if(!D.brief[i])return;add('諸門清單',bare(r[2])+'（卷'+r[0]+'）',txt([r[2],r[3],D.brief[i],(D.ab||{})['r:'+i],(D.tb||{})['r:'+i]]),()=>{location.hash='e-'+i})});
 for(const f of D.fas||[])add('專頁',f.n,txt([f,f.id==='wujie'?D.wj:[(D.tb||{})['f:'+f.id],(D.ab||{})['f:'+f.id]]]),()=>{location.hash='fa-'+f.id});
+for(const [id,segs] of Object.entries(D.why||{})){const f=(D.fas||[]).find(x=>x.id===id);let k=0;for(const qs of segs)for(const [qu,a] of qs){const n=k++;add('延伸解答',(f?f.n:id)+'：'+bare(qu),txt([qu,a]),()=>{location.hash='fa-'+id;setTimeout(()=>{const d=document.querySelectorAll('#s-fa details.why')[n];if(d){d.open=true;d.scrollIntoView();scrollBy(0,-130)}},120)})}}
+add('諸門','不殺生戒各欄出處',txt([D.cols,D.extra]),()=>{location.hash='matrix'});
 for(const g of D.gates||[])add('諸門',g.n,txt(g),()=>{location.hash='gate-'+g.id});
-for(const g of D.gl||[])add('術語',g.n,txt([g.a,g.d]),feed('gloss','#gq',g.n));
+for(const g of D.gl||[])add('術語',g.n,txt(g),feed('gloss','#gq',g.n));
 for(const t of D.terms||[])add('梵巴與譯語',bare(t[1]),txt([t[1],t[2],t[3],t[4],t[6]]),feed('terms','#fl',bare(t[1])));
-for(const [s,k] of [['home','首頁'],['fig','圖解'],['topic','專題'],['reading','逐句讀原文'],['terms','梵巴與譯語'],['sources','關於本站']]){const S=document.getElementById('s-'+s);if(!S)continue;
+for(const [s,k] of [['home','首頁'],['matrix','不殺生戒'],['dir','諸法查詢'],['fig','圖解'],['topic','專題'],['reading','逐句讀原文'],['terms','梵巴與譯語'],['sources','關於本站']]){const S=document.getElementById('s-'+s);if(!S)continue;
  let h=null,name=k,buf=[];const flush=()=>{const x=buf.join(' '),at=h;if(x.trim())add(k,name,x,()=>{location.hash=s;setTimeout(()=>{let e=at||S;for(let d=e.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;e.scrollIntoView();scrollBy(0,-70)},80)});buf=[]};
- const walk=n=>{for(const c of n.children){if(c.matches('#tm,#hs,script,style,.fb,.scroll>#tm'))continue;if(c.matches('h2,h3,h4,summary')){flush();h=c;name=c.textContent.trim();buf.push(name)}else if(c.querySelector('h2,h3,h4,summary'))walk(c);else buf.push(c.textContent)}};walk(S);flush()}};
+ const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3){buf.push(c.data);continue}if(c.nodeType!==1)continue;if(c.matches('#tm,#hs,script,style,.fb,.scroll>#tm'))continue;if(c.matches('h2,h3,h4,summary')){flush();h=c;name=c.textContent.trim();buf.push(name)}else if(c.querySelector('h2,h3,h4,summary'))walk(c);else buf.push(c.textContent)}};walk(S);flush()}};
 const SEP='[「」『』〔〕［］（）《》〈〉，。、；：？！\\s\\[\\]…—\\u00ad]*';
 const run=()=>{const s=q.value.replace(new RegExp(SEP.slice(0,-1),'g'),'');if(!s){R.innerHTML='<p>輸入一個詞或一句原文。</p>';return}if(!IX)build();
 const re=new RegExp([...s].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join(SEP),'i');
@@ -757,5 +759,5 @@ for(const [k,l] of G){const h=document.createElement('h4');h.textContent=k+'（'
 l.slice(0,8).forEach(put);if(l.length>8){const m=document.createElement('button');m.type='button';m.innerHTML='<span>顯示其餘 '+(l.length-8)+' 項</span>';m.onclick=()=>{const a=m.nextSibling;for(const x of l.slice(8))R.insertBefore(put(x),a);m.remove()};R.append(m)}}};
 const open=()=>{p.hidden=false;run();q.focus()},close=()=>{p.hidden=true};
 b.onclick=()=>p.hidden?open():close();p.querySelector('#gsx').onclick=close;q.oninput=run;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)close()})})();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)close()});window.__gs=()=>{if(!IX)build();return IX}})();
 </script></body></html>
