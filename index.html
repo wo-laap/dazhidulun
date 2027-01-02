@@ -204,7 +204,7 @@ main .words .src{font-size:.86em;opacity:1;color:var(--soft);margin-top:1.2em;li
 <nav aria-label="頁面"><div class="w" id="nav"><a href="#home">首頁</a><a href="#dir">諸法查詢</a><a href="#fig">圖解</a><a href="#gloss">術語索引</a><a href="#topic">專題</a><a href="#terms">梵巴與譯語</a><a href="#sources">關於本站</a></div></nav>
 <div class="w sub" id="sub" hidden><a href="#dir">回到諸法查詢</a><a href="#matrix">諸門總表</a><a href="#reading">逐句讀原文</a></div>
 <main class="w">
-<section id="s-home" hidden><div class="note fine"><p><b>試用版</b>（2026年12月31日）。本站由 AI 協助整理，可能有錯漏，引用前請核對原典。梵文詞語的中譯屬試譯。發現錯漏，請按頁面上的「回報」告訴我們。</p></div>
+<section id="s-home" hidden><div class="note fine"><p><b>最後更新：2027/01/02</b>。本站由 AI 協助整理，可能有錯漏，引用前請核對原典。梵文詞語的中譯屬試譯。發現錯漏，請按頁面上的「回報」告訴我們。</p></div>
 <div hidden><h2>查資料</h2><form id="hs"><label for="hsq">輸入法名、門名或原文字句</label><br><input id="hsq" type="search" placeholder="例如：忍辱、有漏無漏"> <button type="submit">搜尋</button></form><p class="fine">搜尋範圍是「諸門清單」各條的原文、白話、諸門表、論書對照和印順法師著作參照；專頁內文不在其中。</p></div><h2>先認識四個詞</h2>
 <div class="defs words"><div><b>法</b>凡有自身特有的性相、能引發一定認識的，就叫「法」（保持自性、使人生解兩層意思）。「色」、「心」、「戒」、「禪定」、「智慧」，各是一個「法」。「諸門分別」是從多個角度分類考察這些法。<small class="src">依據：「能持自相故名為法。」《俱舍論》卷1（大正29，1b）</small><small class="src">印順法師：「《成唯識論》說『法謂軌持』，軌持的意義是『軌生他解，任持自性』。這是說：凡有他特有的性相，能引發一定的認識，就名為法，這是心識所知的境界。」印順法師《佛法概論》（CBETA Y08，頁6）</small></div>
 <div><b>阿毘曇（阿毘達磨）</b>含義比「論書」廣：可指無漏的智慧，也指能引生這智慧的種種修學和論書。就論書與學問來說，是把佛經所說的法加以定義、分類、問答辨析。《大智度論》的「阿毘曇」是羅什的音譯。<small class="src">依據：「淨慧隨行名對法，及能得此諸慧論。」《俱舍論》卷1（大正29，1b）。「對法」即阿毘達磨。</small></div>
@@ -537,19 +537,6 @@ run();new MutationObserver(run).observe(document.body,{childList:true,subtree:tr
 (()=>{const M={'善':'三性','繫':'不繫','漏':'有漏、無漏','心':'心數法','共心生':'隨心行','業':'身業','作':'律儀、無表','先世業報':'異熟','非先世業報':'異熟','有報':'異熟','無報':'異熟','應修':'行修、得修','證':'身證','慧證':'身證','不斷':'見所斷','有果':'六因、四緣','非相應因':'六因、四緣'};
 const run=()=>{for(const b of document.querySelectorAll('#mn .defs b')){if(b.querySelector('.term'))continue;const n=b.textContent.replace(/（.*?）/g,''),k=GL.findIndex(x=>M[n]&&(x.n===M[n]||x.n.startsWith(M[n])||(x.a||[]).includes(M[n])));if(k<0)continue;const t=document.createElement('button');t.className='term';t.dataset.g=k;t.textContent=b.textContent;b.textContent='';b.append(t)}};
 run();setTimeout(run,800)})();
-
-/* 頁首引言的術語也可點開 */
-(()=>{const p=document.querySelector('header p');if(!p)return;
-const add=(n,d)=>GL.push({n,a:[],d,r:[]})-1;
-const wrap=(before,word,i)=>{const w=document.createTreeWalker(p,4);let n;while(n=w.nextNode()){if(n.parentElement.closest('.term'))continue;const at=n.data.indexOf(before+word);if(at<0)continue;const m=n.splitText(at+before.length);m.splitText(word.length);const b=document.createElement('span');b.setAttribute('role','button');b.tabIndex=0;b.className='term';b.dataset.g=i;m.replaceWith(b);b.append(m);return}};
-const of=t=>GL.findIndex(x=>x.n.startsWith(t));
-wrap('','法',add('法','凡有自身特有的性相、能引發一定認識的，就叫「法」（保持自性、使人生解兩層意思）。色、心、戒、禪定、智慧，各是一個「法」。依據：「能持自相故名為法。」《俱舍論》卷1（大正29，1b）'));
-wrap('是','善',of('三性'));
-wrap('是','不善',of('三性'));
-wrap('是否','隨心行',of('隨心行'));
-wrap('「','諸門分別',of('諸門分別'));
-wrap('','界',of('三界'));
-wrap('','有部',add('說一切有部','部派之一，重視阿毘達磨，主張三世諸法實有。依據：「諸是有者皆二所攝：一名、二色。過去、未來體亦實有。」《異部宗輪論》卷1（大正49，16a）'))})();
 
 
 (()=>{const T={'大智度論':'T25n1509','摩訶般若波羅蜜經':'T08n0223','大般涅槃經':'T12n0374','雜阿含經':'T02n0099','中阿含經':'T01n0026','四分律':'T22n1428','五分律':'T22n1421','根本薩婆多部律攝':'T24n1458','品類足論':'T26n1542','眾事分阿毘曇論':'T26n1541','眾事分':'T26n1541','十住毘婆沙論':'T26n1521','發智論':'T26n1544','集異門足論':'T26n1536','大毘婆沙論':'T27n1545','入阿毘達磨論':'T28n1554','舍利弗阿毘曇論':'T28n1548','俱舍論':'T29n1558','順正理論':'T29n1562','阿毘達磨順正理論':'T29n1562','大乘阿毘達磨集論':'T31n1605','解脫道論':'T32n1648','俱舍論頌疏':'T41n1823','俱舍論記':'T41n1821','中論':'T30n1564','成唯識論':'T31n1585','大乘百法明門論':'T31n1614','異部宗輪論':'T49n2031'};
