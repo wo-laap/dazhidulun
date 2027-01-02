@@ -268,6 +268,7 @@ main .words .src{font-size:.86em;opacity:1;color:var(--soft);margin-top:1.2em;li
 <tr><td>（　）</td><td>整理者對前面詞句的解釋、別譯或原文詞</td></tr>
 <tr><td>〔　〕</td><td>整理者為使文意完整而增補的字詞；原文沒有</td></tr>
 <tr><td>［　］</td><td>原典本有的夾註（如「丹注」）。CBETA 作圓括號，本站改用方括號以示區別</td></tr></tbody></table></div>
+<h3>搜尋方法</h3><p>「全站搜尋」、「諸門清單」、「術語索引」和「梵巴與譯語」的搜尋欄，都可以直接輸入詞語，也可以加上下列符號收窄或擴大範圍。</p><div class="scroll"><table><thead><tr><th>寫法</th><th>找到甚麼</th><th>例子</th></tr></thead><tbody><tr><td><code>A+B</code></td><td>兩詞相距三十字以內，先後不拘</td><td><code>忍辱+持戒</code></td></tr><tr><td><code>A*B</code></td><td>兩詞相距三十字以內，而且 A 在前、B 在後</td><td><code>忍辱*精進</code></td></tr><tr><td><code>A&amp;B</code></td><td>同一條目裡兩詞都有，距離不限</td><td><code>忍辱&amp;十智</code></td></tr><tr><td><code>A,B</code></td><td>有其中任何一詞</td><td><code>忍辱,精進</code></td></tr><tr><td><code>A-B</code></td><td>有 A 而沒有 B。如果 B 本身包含 A，只略過屬於 B 的那幾處，其餘照樣列出</td><td><code>佛陀-佛陀曰</code></td></tr><tr><td><code>?</code></td><td>代表任何一個字</td><td><code>蓮?色</code></td></tr><tr><td><code>( )</code></td><td>把幾個條件組合起來，先算括號裡的</td><td><code>(忍辱*精進),十智</code></td></tr></tbody></table></div><p class="fine">符號請用半形。使用符號時，比對不計標點和空格。查詢裡沒有漢字時（例如梵文詞 <code>a-vijñapti</code>），<code>-</code> 和 <code>?</code> 當作普通字元。</p>
 <h3>「諸門清單」使用須知</h3><p>本清單由AI整理，當中容或有錯漏。條目是整理者的歸納，不是原文引句；頁欄是由AI判定的大約位置，引用前請核對《大正藏》原文。</p>
 <h3>原典</h3><p>漢文論書取自 CBETA 電子佛典 XML（<a href="https://github.com/cbeta-org/xml-p5">cbeta-org/xml-p5</a>）。頁碼依 CBETA 電子佛典。讀者可在 <a href="https://cbetaonline.dila.edu.tw/">CBETA Online</a> 按經號查找原文（《大智度論》是大正藏第1509號），也可按冊、頁、欄查找，例如《大智度論》卷4（大正25，91c）即大正藏第25冊第91頁下欄。印順法師著作所標（CBETA Y42，頁140）是指 CBETA 收錄的 Y 部第42冊第140頁，同樣可在網上查到；各紙本版本的頁碼可能不同。頁碼格式為「頁、欄」，例如「155a」是第155頁上欄（a、b、c 為「上」、「中」、「下」欄）。</p>
 <p>漢文論書引文多數由程式自原始檔截取或逐字比對；部分專頁和圖解頁中「阿毘達磨諸門」小節的引文，尚未全部逐字比對。印順法師著作與巴利引文已逐字比對。《大智度論》、《大毘婆沙論》、《俱舍論》等原典引文的標點，已依現代標點初步校訂（部分參照福嚴佛學院講義），未校訂的沿用 CBETA 標點；用字依 CBETA。</p>
@@ -496,7 +497,7 @@ if(a){if(a.dataset.act==='close')shut();else if(a.dataset.act==='sjt'){shut();lo
 if(!panel.hidden&&!panel.contains(e.target))shut()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)shut()});
 back.onclick=()=>{if(!saved)return;const s=saved;saved=null;back.hidden=true;location.hash=s.h;setTimeout(()=>{document.querySelectorAll('main details').forEach((d,i)=>d.open=!!s.o[i]);scrollTo(0,s.y)},80)};
-const SKIP='h1,.idx,.figjump,a,button,summary,input,.term,.wjnav,#dl,#terms,#s-dir,#s-terms,#s-gloss';
+const SKIP='code,h1,.idx,.figjump,a,button,summary,input,.term,.wjnav,#dl,#terms,#s-dir,#s-terms,#s-gloss';
 /* 並舉引號統一 */
 const mark=()=>{for(const p of document.querySelectorAll('main p'))if(/^(點|搜尋範圍|可以直接在這裡|共 \d+ 條|羅什、玄奘|「?梵文出處|初學者可以先看|「?門」?是分類|左為原文|簡頁由AI|這段說明)/.test(p.textContent)&&!p.closest('#s-topic details,.sg,blockquote,#s-sources'))p.classList.add('fine');
 for(const b of document.querySelectorAll('.figjump [data-act=fig]')){const h=document.querySelector('#fig-'+b.dataset.p+' h3');if(h)b.textContent=h.textContent.replace(/[「」]/g,'')}
