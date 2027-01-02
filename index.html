@@ -101,7 +101,7 @@ td.y{color:light-dark(#137a38,#7fdc9b);font-weight:700}td.x{color:light-dark(#b0
 .m16{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px}.m16>div{border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .m16 .mh{font-weight:700;background:var(--th);color:var(--thi)}.md{font-weight:700;color:var(--key)}.m16 em{font-style:normal;color:var(--soft)}
 .mx{display:inline-block;padding:3px 8px;border-radius:6px;border:2px solid #1f77c9;font-size:calc(14px*var(--fs))}.mx.xiu{border-color:#1f9a62;background:light-dark(#e3f5ea,#123524)}.mx i{font-style:normal;font-weight:700;margin-right:6px}
-.bian td{text-align:center;vertical-align:middle;font-weight:700}.bian td.j{background:light-dark(#e6f1fb,#102a43)}.bian td.s{background:light-dark(#e3f5ea,#123524)}
+.bian td{text-align:center;vertical-align:middle}.bian td.j{background:light-dark(#e6f1fb,#102a43)}.bian td.s{background:light-dark(#e3f5ea,#123524)}
 .jie{display:grid;grid-template-columns:90px 1fr;gap:10px;border:2px solid;border-radius:10px;padding:10px;margin-bottom:8px}.jie small{display:block;font-weight:400}
 .j0{border-color:#8b4fc4}.j1{border-color:#1f77c9}.j2{border-color:#c98a12}.dr{padding:4px 0;border-bottom:1px dashed var(--line)}.dr:last-child{border:0}.dr>span:first-child{display:inline-block;min-width:8.5em;font-weight:700}
 .wu details{border:1px solid var(--line);border-left:8px solid;border-radius:8px;padding:6px 14px;margin-bottom:10px}.wu .w0{border-left-color:#c98a12}.wu .w1{border-left-color:#c2386b}.wu .w2{border-left-color:#1f77c9}.wu .w3{border-left-color:#1f9a62}.wu .w4{border-left-color:#8b4fc4}.wu h4{margin:8px 0 2px;font-size:calc(14px*var(--fs))}
@@ -160,7 +160,9 @@ details.why[open]{padding-bottom:.6em}
 
 #s-fig table:not(#fig-jing table,#fig-100 table,#fig-88 table,#fig-chanzhi table,#fig-bg2 table,h4.kh~* table,h4.kh+table) tbody :is(th,td){vertical-align:middle;padding-top:.72em;padding-bottom:.72em;line-height:1.66}
 #fig-jing h4~* table tbody :is(th,td){vertical-align:middle!important;padding-top:.72em!important;padding-bottom:.72em!important;line-height:1.66!important}
-#s-fig a.fb+p,#s-fig a.fb+div{margin-top:0!important}
+a.fb+*,#pf>:first-child{margin-top:0!important}
+#s-fig tbody th{font-weight:400}
+.jie>b{color:var(--key);font-weight:400}
 tbody td.nf:first-child{color:inherit}
 p.cite+p.cite{margin-top:0!important}p.cite:has(+p.cite){margin-bottom:4px!important}
 
@@ -730,7 +732,7 @@ const totals=()=>{const F=document.querySelector('#s-fig');if(!F)return;
 for(const [sel,re] of [['#fig-75 summary',/(?<=（)\d+(?=）)/g],['#fig-75 h4',/(?<=法 )\d+/g],['#fig-qw summary',/(?<=（)\d+(?=門）)/g],['#fig-22 td:nth-child(3)',/^\d+$/g],['#fig-jing td:nth-child(2)',/\d+(?=類|種)|^\d+$/g],['#fig-81 td:last-child',/^\d+$/g],['#fig-98 tbody tr:last-child td',/^\d+$/g],['#fig-98 p',/(?<=共 )\d+|(?<=＝)\d+/g],['#fig-p37 p',/(?<=＝)\d+/g],['#fig-dz td',/\d+/g],['#fig-chanzhi td b',/^\d+$/g],['#fig-bg2 td',/(?<=（)\d+(?=）)/g]])
 for(const e of F.querySelectorAll(sel)){const w=document.createTreeWalker(e,4),ns=[];let n;while((n=w.nextNode()))if(!n.parentElement.closest('.nb,a,cite,.cite'))ns.push(n);
 for(const n of ns)for(const m of [...n.data.matchAll(re)].reverse()){const t=n.splitText(m.index);t.splitText(m[0].length);const b=document.createElement('b');b.className='nb';t.before(b);b.appendChild(t);const x=b.nextSibling;if(x&&x.nodeType===3)x.data=x.data.replace(/^[：）]/,' ');const a=b.previousSibling;if(a&&a.nodeType===3)a.data=a.data.replace(/（$/,' ')}}};
-const cols=()=>{for(const t of document.querySelectorAll('tbody')){const busy=[];for(const r of t.rows){let c=0;for(const d of r.cells){while(busy[c]>0)c++;if(c>0&&d===r.cells[0]&&d.tagName==='TD')d.classList.add('nf');for(let i=0;i<d.colSpan;i++)busy[c+i]=d.rowSpan;c+=d.colSpan}for(let i=0;i<busy.length;i++)if(busy[i]>0)busy[i]--}}};
+const cols=()=>{for(const t of document.querySelectorAll('tbody')){const plain=t.closest('#s-fig')&&/^(原文$|十八界|漢譯|次第)/.test(t.parentElement.tHead?.rows[0]?.cells[0]?.textContent.trim()||'');const busy=[];for(const r of t.rows){let c=0;for(const d of r.cells){while(busy[c]>0)c++;if((c>0||plain)&&d===r.cells[0]&&d.tagName==='TD')d.classList.add('nf');for(let i=0;i<d.colSpan;i++)busy[c+i]=d.rowSpan;c+=d.colSpan}for(let i=0;i<busy.length;i++)if(busy[i]>0)busy[i]--}}};
 const run=()=>{extra();run0();figs();qa();wording();badge();totals();cols()};
 /* 全站自撰文字用「甚麼」；括號內單獨列舉的術語不加引號（引文不動） */
 const OWN=e=>!e.closest('blockquote,.o,.gy,.yq,cite,.cite,q,script,style');
@@ -781,7 +783,7 @@ for(const [s,k] of [['home','首頁'],['matrix','不殺生戒'],['dir','諸法�
  let h=null,name=k,buf=[];const flush=()=>{const x=buf.join(' '),at=h;if(x.trim())add(k,name,x,()=>{location.hash=s;setTimeout(()=>{let e=at||S;for(let d=e.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;e.scrollIntoView();scrollBy(0,-70)},80)});buf=[]};
  const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3){buf.push(c.data);continue}if(c.nodeType!==1)continue;if(c.matches('#tm,#hs,script,style,.fb,.scroll>#tm'))continue;if(c.matches('h2,h3,h4,summary')){flush();h=c;name=c.textContent.trim();buf.push(name)}else if(c.querySelector('h2,h3,h4,summary'))walk(c);else buf.push(c.textContent)}};walk(S);flush()}};
 const SEP='[「」『』〔〕［］（）《》〈〉，。、；：？！\\s\\[\\]…—\\u00ad]*';
-const run=()=>{const s=q.value.replace(new RegExp(SEP.slice(0,-1),'g'),'');if(!s){R.innerHTML='<p>輸入一個詞或一句原文。</p><p class="fine">'+QS.HELP+'</p>';return}if(!IX)build();
+const run=()=>{const s=q.value.replace(new RegExp(SEP.slice(0,-1),'g'),'');if(!s){R.innerHTML='<p class="fine">直接輸入詞語或原文即可搜尋；想調整搜尋範圍時，可選用'+QS.HELP+'</p>';return}if(!IX)build();
 const re=new RegExp([...s].map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join(SEP),'i');
 const adv=QS.op(q.value);const hit=[];for(const e of IX){let inT,m;if(adv){inT=!!QS.find(q.value,e.t);m=QS.find(q.value,e.x);if(!inT&&!m&&QS.find(q.value,e.t+' '+e.x))inT=true;if(q.value.includes('-')&&!QS.find(q.value,e.t+' '+e.x))inT=m=false}else{inT=re.test(e.t);m=re.exec(e.x)}if(inT||m)hit.push({e,m,w:inT?0:1})}
 hit.sort((a,b)=>a.w-b.w);const G=new Map();for(const h of hit)(G.get(h.e.k)||G.set(h.e.k,[]).get(h.e.k)).push(h);
